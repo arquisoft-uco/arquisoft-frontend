@@ -157,7 +157,7 @@ describe('SolicitudesRecibidasPanel', () => {
     expect(onPageChange).toHaveBeenCalledWith(1);
   });
 
-  it('Responder abre el panel con el mensaje de esa solicitud y Cerrar lo cierra dejando la tabla', async () => {
+  it('Responder abre el panel con el mensaje de esa solicitud y Cancelar lo cierra dejando la tabla', async () => {
     // Arrange
     const user = userEvent.setup();
     mockearHook({ data: crearPagina([SOLICITUD]) });
@@ -175,7 +175,7 @@ describe('SolicitudesRecibidasPanel', () => {
     const dialogo = screen.getByRole('dialog', { name: 'Responder solicitud' });
     expect(within(dialogo).getByText('No he podido contactar a mi asesor.')).toBeInTheDocument();
 
-    await user.click(within(dialogo).getByRole('button', { name: 'Cerrar' }));
+    await user.click(within(dialogo).getByRole('button', { name: 'Cancelar' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('table')).toBeInTheDocument();
   });

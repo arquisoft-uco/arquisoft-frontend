@@ -131,7 +131,7 @@ describe('EditarTituloForm', () => {
     render(<EditarTituloForm tituloActual="Sistema" onCerrar={onCerrar} />);
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(reset).toHaveBeenCalled();

@@ -156,7 +156,7 @@ describe('ResponderSolicitudForm', () => {
     const mutate = renderizar({ onCerrar });
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(onCerrar).toHaveBeenCalledTimes(1);
@@ -179,7 +179,7 @@ describe('ResponderSolicitudForm', () => {
     expect(onCerrar).toHaveBeenCalledTimes(1);
   });
 
-  it('mientras envía bloquea Cerrar e ignora Escape', async () => {
+  it('mientras envía bloquea Cancelar e ignora Escape', async () => {
     // Arrange
     const user = userEvent.setup();
     const onCerrar = vi.fn();
@@ -190,7 +190,7 @@ describe('ResponderSolicitudForm', () => {
 
     // Assert
     expect(screen.getByRole('button', { name: /Enviando…/ })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Cerrar' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Cancelar' })).toBeDisabled();
     expect(onCerrar).not.toHaveBeenCalled();
   });
 });

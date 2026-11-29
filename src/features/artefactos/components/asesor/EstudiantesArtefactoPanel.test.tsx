@@ -63,14 +63,14 @@ describe('EstudiantesArtefactoPanel', () => {
     expect(screen.queryByRole('button', { name: 'Quitar a Luis Gómez del artefacto' })).toBeNull();
   });
 
-  it('el pie avisa que los cambios son inmediatos y Cerrar cierra el panel', async () => {
+  it('el pie avisa que los cambios son inmediatos y Cancelar cierra el panel', async () => {
     // Arrange
     const onCerrar = vi.fn();
     const user = userEvent.setup();
     render(<EstudiantesArtefactoPanel artefacto={ARTEFACTO} onCerrar={onCerrar} />);
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(screen.getByText('Los cambios se aplican al instante.')).toBeInTheDocument();

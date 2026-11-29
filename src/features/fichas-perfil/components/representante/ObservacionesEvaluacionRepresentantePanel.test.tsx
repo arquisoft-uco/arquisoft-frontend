@@ -212,7 +212,7 @@ describe('ObservacionesEvaluacionRepresentantePanel', () => {
     // Act
     await user.click(
       within(screen.getByRole('dialog', { name: 'Editar observación' })).getByRole('button', {
-        name: 'Cerrar',
+        name: 'Cancelar',
       }),
     );
 

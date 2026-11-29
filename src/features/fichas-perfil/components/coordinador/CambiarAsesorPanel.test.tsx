@@ -198,7 +198,7 @@ describe('CambiarAsesorPanel', () => {
     const { onCerrar } = renderizar();
 
     // Act: sin cambios
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(onCerrar).toHaveBeenCalledTimes(1);

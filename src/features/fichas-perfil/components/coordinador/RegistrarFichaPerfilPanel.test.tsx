@@ -251,7 +251,7 @@ describe('RegistrarFichaPerfilPanel', () => {
     render(<RegistrarFichaPerfilPanel onCerrar={onCerrar} />);
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(onCerrar).toHaveBeenCalledTimes(1);
@@ -331,7 +331,7 @@ describe('RegistrarFichaPerfilPanel', () => {
     await user.keyboard('{Escape}');
 
     // Assert
-    expect(screen.getByRole('button', { name: 'Cerrar' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Cancelar' })).toBeDisabled();
     expect(screen.getByRole('button', { name: /Registrando/ })).toBeInTheDocument();
     expect(onCerrar).not.toHaveBeenCalled();
   });

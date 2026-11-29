@@ -348,7 +348,7 @@ describe('ConsultarArtefactosAsignadosAsesor', () => {
     expect(within(panel).getByText('Acta de inicio · Sistema de riego')).toBeInTheDocument();
 
     // Act
-    await user.click(within(panel).getByRole('button', { name: 'Cerrar' }));
+    await user.click(within(panel).getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(screen.queryByRole('dialog', { name: 'Cambiar asesor' })).not.toBeInTheDocument();

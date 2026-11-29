@@ -233,7 +233,7 @@ describe('EstudiantesVinculadosPanel', () => {
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
   });
 
-  it('"Cerrar" cierra el panel', async () => {
+  it('"Cancelar" cierra el panel', async () => {
     // Arrange
     const user = userEvent.setup();
     const onCerrar = vi.fn();
@@ -247,7 +247,7 @@ describe('EstudiantesVinculadosPanel', () => {
     );
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(onCerrar).toHaveBeenCalledTimes(1);
