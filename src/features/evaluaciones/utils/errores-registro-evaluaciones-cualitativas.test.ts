@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { AxiosError, AxiosHeaders } from 'axios';
-import { mensajeErrorRegistroEvaluacionesCualitativas } from './errores-registro-evaluaciones-cualitativas';
+import {
+  mensajeErrorRegistroEvaluacionesCualitativas,
+  mensajeExitoRegistroEvaluacionesCualitativas,
+} from './errores-registro-evaluaciones-cualitativas';
 
 const ID_CLARIDAD = '11111111-1111-4111-8111-111111111111';
 const ID_ORDEN = '22222222-2222-4222-8222-222222222222';
@@ -79,5 +82,17 @@ describe('mensajeErrorRegistroEvaluacionesCualitativas', () => {
 
     // Assert
     expect(texto).toBe('Fallo conocido');
+  });
+});
+
+describe('mensajeExitoRegistroEvaluacionesCualitativas', () => {
+  it('concuerda el verbo con la cantidad', () => {
+    // Assert
+    expect(mensajeExitoRegistroEvaluacionesCualitativas(1, 'Proyecto X')).toBe(
+      'Se registró 1 valoración de Proyecto X.',
+    );
+    expect(mensajeExitoRegistroEvaluacionesCualitativas(2, 'Proyecto X')).toBe(
+      'Se registraron 2 valoraciones de Proyecto X.',
+    );
   });
 });

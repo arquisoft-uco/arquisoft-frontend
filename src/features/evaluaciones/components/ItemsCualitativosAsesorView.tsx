@@ -30,21 +30,22 @@ export default function ItemsCualitativosAsesorView() {
         <p className="text-sm text-on-surface-secondary">
           Ítems con los que el asesor evalúa cada proyecto.
         </p>
-        <Button
-          variante="fantasma"
-          tamano="sm"
-          icono={ListChecks}
-          className="header-action"
-          aria-haspopup="dialog"
-          onClick={() => setCriteriosAbiertos(true)}
-        >
-          Ver criterios
-        </Button>
-        {esAdministrador && (
-          <Button icono={Plus} className="header-action" onClick={() => setRegistrando(true)}>
-            Registrar ítem
+        <div className="header-action actions-row">
+          <Button
+            variante="fantasma"
+            tamano="sm"
+            icono={ListChecks}
+            aria-haspopup="dialog"
+            onClick={() => setCriteriosAbiertos(true)}
+          >
+            Ver criterios
           </Button>
-        )}
+          {esAdministrador && (
+            <Button icono={Plus} onClick={() => setRegistrando(true)}>
+              Registrar ítem
+            </Button>
+          )}
+        </div>
       </div>
 
       {isLoading && <Skeleton variante="tabla" etiqueta="Cargando ítems cualitativos del asesor" />}

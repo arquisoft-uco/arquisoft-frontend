@@ -64,8 +64,9 @@ describe('ModificarItemCualitativoAsesorPanel', () => {
     render(<ModificarItemCualitativoAsesorPanel item={ITEM} onCerrar={vi.fn()} />);
 
     // Assert
-    expect(screen.getByLabelText('Nombre')).toHaveValue(ITEM.nombre);
-    expect(screen.getByLabelText('Nombre')).toHaveAttribute('readonly');
+    expect(screen.queryByRole('textbox', { name: 'Nombre' })).not.toBeInTheDocument();
+    expect(screen.getByText(ITEM.nombre)).toBeInTheDocument();
+    expect(screen.getByLabelText('Descripción')).toHaveFocus();
     expect(screen.getByLabelText('Descripción')).toHaveValue(ITEM.descripcion);
     expect(screen.getByLabelText('Peso')).toHaveValue(String(ITEM.peso));
     expect(screen.getByLabelText('Descripción')).toHaveAttribute(

@@ -176,6 +176,37 @@ describe('RowMenu', () => {
     expect(onCerrarPanel).not.toHaveBeenCalled();
   });
 
+  it('alinea el borde derecho del menú con el del disparador usando el ancho medido', async () => {
+    // Arrange
+    const user = userEvent.setup();
+    const { acciones } = crearAcciones();
+    const anchoMedido = vi
+      .spyOn(HTMLElement.prototype, 'offsetWidth', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.getAttribute('role') === 'menu' ? 320 : 0;
+      });
+    render(<RowMenu etiqueta={ETIQUETA} acciones={acciones} />);
+    const disparador = screen.getByRole('button', { name: ETIQUETA });
+    vi.spyOn(disparador, 'getBoundingClientRect').mockReturnValue({
+      top: 40,
+      bottom: 76,
+      left: 464,
+      right: 500,
+      width: 36,
+      height: 36,
+      x: 464,
+      y: 40,
+      toJSON: () => ({}),
+    });
+
+    // Act
+    await user.click(disparador);
+
+    // Assert
+    expect(screen.getByRole('menu', { name: ETIQUETA })).toHaveStyle({ left: '180px' });
+    anchoMedido.mockRestore();
+  });
+
   it('una acción deshabilitada no se puede seleccionar y deja el menú abierto', async () => {
     // Arrange
     const user = userEvent.setup();

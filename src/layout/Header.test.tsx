@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { render, screen } from '../test-utils/render';
 import { resetAllStores, setActiveRole, setAuthenticatedUser } from '../test-utils/store.utils';
 import { Rol } from '../shared/models/rol';
+import { useLocation } from 'react-router';
 import { cerrarSesion } from '../auth/session';
 import Header from './Header';
 
@@ -13,6 +14,15 @@ function entrarComo(roles: Rol[], activo: Rol, claims: Record<string, unknown> =
     tokenParsed: { sub: 'u', name: 'Ana María Gómez', realm_access: { roles }, ...claims },
   });
   setActiveRole(activo);
+}
+
+function UbicacionActual() {
+  const { pathname, search } = useLocation();
+  return (
+    <p role="status" aria-label="Ubicación actual">
+      {pathname + search}
+    </p>
+  );
 }
 
 function renderizar() {
@@ -100,5 +110,44 @@ describe('Header', () => {
     await user.click(boton);
     await user.click(document.body);
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+  });
+
+  it('al cambiar de rol desde una ruta hija navega a la raíz del módulo', async () => {
+    const user = userEvent.setup();
+    entrarComo([Rol.Estudiante, Rol.Administrador], Rol.Estudiante);
+    render(
+      <>
+        <Header onMenuToggle={vi.fn()} isSidenavOpen />
+        <UbicacionActual />
+      </>,
+      { initialPath: '/evaluaciones/123/gestionar-cuantitativas-asesor' },
+    );
+
+    await user.click(screen.getByRole('button', { name: /Rol activo: Estudiante/ }));
+    await user.click(screen.getByRole('menuitem', { name: 'Administrador' }));
+
+    expect(screen.getByRole('status', { name: 'Ubicación actual' })).toHaveTextContent(
+      '/evaluaciones',
+    );
+    expect(screen.getByRole('status', { name: 'Ubicación actual' })).not.toHaveTextContent('/123');
+  });
+
+  it('al cambiar de rol desde la raíz del módulo no navega', async () => {
+    const user = userEvent.setup();
+    entrarComo([Rol.Estudiante, Rol.Administrador], Rol.Estudiante);
+    render(
+      <>
+        <Header onMenuToggle={vi.fn()} isSidenavOpen />
+        <UbicacionActual />
+      </>,
+      { initialPath: '/evaluaciones?x=1' },
+    );
+
+    await user.click(screen.getByRole('button', { name: /Rol activo: Estudiante/ }));
+    await user.click(screen.getByRole('menuitem', { name: 'Administrador' }));
+
+    expect(screen.getByRole('status', { name: 'Ubicación actual' })).toHaveTextContent(
+      '/evaluaciones?x=1',
+    );
   });
 });

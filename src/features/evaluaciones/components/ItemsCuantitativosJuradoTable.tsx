@@ -61,6 +61,7 @@ export default function ItemsCuantitativosJuradoTable({
     {
       id: 'valor',
       encabezado: 'Valor máximo',
+      compacta: true,
       celda: (item) => <span className="tabular-nums text-on-surface">{item.valor}</span>,
     },
   ];

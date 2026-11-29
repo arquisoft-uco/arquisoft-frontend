@@ -9,7 +9,7 @@ const SELECTOR_ACTIVA = '[aria-selected="true"], [aria-current="page"]';
 type ItemConRuta<T extends string> = ItemPestana<T> & { to: string };
 
 const RAIZ = 'flex flex-col gap-4';
-const LISTA = 'flex gap-1 overflow-x-auto border-b border-border';
+const LISTA = 'scroll-sin-barra flex gap-1 overflow-x-auto border-b border-border';
 // Sin -mb-px: ese solape de 1 px desborda la lista (overflow-x-auto) y abre una barra vertical.
 const PESTANA =
   'inline-flex h-11 shrink-0 items-center gap-2 border-b-2 px-3.5 text-sm font-medium whitespace-nowrap transition-colors';

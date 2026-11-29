@@ -161,7 +161,7 @@ describe('ItemsCualitativosJuradoView', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -195,7 +195,7 @@ describe('ItemsCualitativosJuradoView', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

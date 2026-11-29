@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import DataTableCabecera from './DataTableCabecera';
+import DataTableCabecera, { COMPACTA } from './DataTableCabecera';
 import DataTableTarjetas from './DataTableTarjetas';
 import Skeleton from './Skeleton';
 import type { ColumnaTabla, DireccionOrden, OrdenTabla } from './DataTableCabecera';
@@ -24,6 +24,7 @@ interface Props<T> {
   onOrdenar?: (clave: string, direccion: DireccionOrden) => void;
   acciones?: (fila: T) => ReactNode;
   encabezadoAcciones?: string;
+  anchoAcciones?: string;
   tarjeta: (fila: T) => ReactNode;
   resaltarFila?: (fila: T) => boolean;
   cargando?: boolean;
@@ -39,6 +40,7 @@ export default function DataTable<T>({
   onOrdenar,
   acciones,
   encabezadoAcciones,
+  anchoAcciones,
   tarjeta,
   resaltarFila,
   cargando = false,
@@ -52,19 +54,26 @@ export default function DataTable<T>({
   return (
     <div className={CONTENEDOR}>
       <div className={SCROLL}>
-        <table aria-label={etiqueta} className={TABLA}>
+        <table
+          aria-label={etiqueta}
+          className={anchoAcciones ? [TABLA, 'table-fixed'].join(' ') : TABLA}
+        >
           <DataTableCabecera
             columnas={columnas}
             orden={orden}
             onOrdenar={onOrdenar}
             conAcciones={acciones !== undefined}
             encabezadoAcciones={encabezadoAcciones}
+            anchoAcciones={anchoAcciones}
           />
           <tbody>
             {filas.map((fila) => (
               <tr key={idDeFila(fila)} className={resaltarFila?.(fila) ? FILA_RESALTADA : FILA}>
                 {columnas.map((columna) => (
-                  <td key={columna.id} className={CELDA}>
+                  <td
+                    key={columna.id}
+                    className={columna.compacta ? [CELDA, COMPACTA].join(' ') : CELDA}
+                  >
                     {columna.celda(fila)}
                   </td>
                 ))}

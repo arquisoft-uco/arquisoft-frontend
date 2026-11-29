@@ -76,7 +76,7 @@ describe('ItemsPorEvaluarCualitativosJuradoSeccion', () => {
     const boton = screen.getByRole('button', { name: 'Registrar valoraciones (0)' });
     expect(boton).toBeDisabled();
     expect(boton).toHaveAccessibleDescription('Elige un criterio en al menos un ítem pendiente.');
-    expect(screen.queryByRole('button', { name: 'Descartar selección' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Descartar selección' })).toBeDisabled();
   });
 
   it('con selección muestra el total en el botón, registra y permite descartar', async () => {

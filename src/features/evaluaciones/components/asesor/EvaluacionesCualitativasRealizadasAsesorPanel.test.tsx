@@ -96,9 +96,11 @@ describe('EvaluacionesCualitativasRealizadasAsesorPanel', () => {
 
     // Assert
     expect(screen.getAllByRole('combobox', { name: 'Criterio para Claridad' })[0]).toBeVisible();
-    expect(
-      screen.getAllByRole('button', { name: 'Guardar criterio de Claridad' })[0],
-    ).toBeInTheDocument();
+    const guardar = screen.getAllByRole('button', { name: 'Guardar criterio de Claridad' })[0];
+    expect(guardar).toBeInTheDocument();
+    expect(guardar.closest('td')).not.toBe(
+      screen.getAllByRole('combobox', { name: 'Criterio para Claridad' })[0].closest('td'),
+    );
 
     // Act
     await user.keyboard('{Escape}');

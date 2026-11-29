@@ -5,6 +5,7 @@ import type { ItemCualitativoAsesor } from '../models/ItemCualitativoAsesor';
 import type { ItemEvaluacion } from '../models/ItemEvaluacion';
 import type { ParEvaluacionCualitativaAsesor } from '../models/ParEvaluacionCualitativaAsesor';
 import { mensajeErrorRegistroEvaluacionesCualitativasAsesor } from '../utils/errores-registro-evaluaciones-cualitativas-asesor';
+import { mensajeExitoRegistroEvaluacionesCualitativas } from '../utils/errores-registro-evaluaciones-cualitativas';
 import { registrarEvaluacionesCualitativasAsesorSchema } from '../utils/registrar-evaluaciones-cualitativas-asesor-schema';
 import { useRegistrarEvaluacionesCualitativasAsesor } from './useRegistrarEvaluacionesCualitativasAsesor';
 
@@ -60,7 +61,7 @@ export function useBorradorEvaluacionesCualitativasAsesor({
         const total = pares.length;
         toast.success(
           'Evaluación registrada',
-          `Se registraron ${total} ${total === 1 ? 'valoración' : 'valoraciones'} de ${proyecto}.`,
+          mensajeExitoRegistroEvaluacionesCualitativas(total, proyecto),
         );
         setBorrador({});
       },

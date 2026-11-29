@@ -10,11 +10,19 @@ import type { SeleccionCualitativas } from '../EvaluacionesCualitativasJuradoTab
 const NOMBRE = 'font-medium text-on-surface';
 const DESCRIPCION = 'text-[13px] text-on-surface-secondary';
 const BLOQUE = 'flex flex-col gap-0.5';
+const BLOQUE_PARTIBLE = [BLOQUE, 'break-words'].join(' ');
+const ANCHO_CRITERIO = 'w-[45%]';
 const ROTULO = 'text-xs font-medium text-on-surface-secondary';
 
-function Bloque({ nombre, descripcion }: { nombre: string; descripcion: string }) {
+interface BloqueProps {
+  nombre: string;
+  descripcion: string;
+  partible: boolean;
+}
+
+function Bloque({ nombre, descripcion, partible }: BloqueProps) {
   return (
-    <div className={BLOQUE}>
+    <div className={partible ? BLOQUE_PARTIBLE : BLOQUE}>
       <span className={NOMBRE}>{nombre}</span>
       <span className={DESCRIPCION}>{descripcion}</span>
     </div>
@@ -23,25 +31,38 @@ function Bloque({ nombre, descripcion }: { nombre: string; descripcion: string }
 
 function criterioDe(
   fila: EvaluacionCualitativaAsesor,
+  editable: boolean,
   celdaCriterio?: (fila: EvaluacionCualitativaAsesor) => ReactNode,
 ) {
   return (
     celdaCriterio?.(fila) ?? (
-      <Bloque nombre={fila.criterio.nombre} descripcion={fila.criterio.descripcion} />
+      <Bloque
+        nombre={fila.criterio.nombre}
+        descripcion={fila.criterio.descripcion}
+        partible={editable}
+      />
     )
   );
 }
 
 function columnasBase(
+  editable: boolean,
   celdaCriterio?: (fila: EvaluacionCualitativaAsesor) => ReactNode,
 ): ColumnaTabla<EvaluacionCualitativaAsesor>[] {
   return [
     {
       id: 'item',
       encabezado: 'Ítem',
-      celda: (fila) => <Bloque nombre={fila.item.nombre} descripcion={fila.item.descripcion} />,
+      celda: (fila) => (
+        <Bloque nombre={fila.item.nombre} descripcion={fila.item.descripcion} partible={editable} />
+      ),
     },
-    { id: 'criterio', encabezado: 'Criterio', celda: (fila) => criterioDe(fila, celdaCriterio) },
+    {
+      id: 'criterio',
+      encabezado: 'Criterio',
+      ancho: editable ? ANCHO_CRITERIO : undefined,
+      celda: (fila) => criterioDe(fila, editable, celdaCriterio),
+    },
   ];
 }
 
@@ -64,6 +85,7 @@ export default function EvaluacionesCualitativasAsesorTable({
   etiqueta,
   vacio,
 }: Props) {
+  const editable = acciones !== undefined;
   const casilla = (fila: EvaluacionCualitativaAsesor) =>
     seleccion ? (
       <CasillaEvaluacionCualitativa
@@ -74,10 +96,15 @@ export default function EvaluacionesCualitativasAsesorTable({
     ) : null;
   const columnas: ColumnaTabla<EvaluacionCualitativaAsesor>[] = seleccion
     ? [
-        { id: 'seleccionar', encabezado: 'Seleccionar', celda: casilla },
-        ...columnasBase(celdaCriterio),
+        {
+          id: 'seleccionar',
+          encabezado: 'Seleccionar',
+          ancho: editable ? 'w-26' : undefined,
+          celda: casilla,
+        },
+        ...columnasBase(editable, celdaCriterio),
       ]
-    : columnasBase(celdaCriterio);
+    : columnasBase(editable, celdaCriterio);
 
   return (
     <DataTable
@@ -88,6 +115,7 @@ export default function EvaluacionesCualitativasAsesorTable({
       cargando={cargando}
       acciones={acciones}
       encabezadoAcciones={acciones ? 'Acciones' : undefined}
+      anchoAcciones={acciones ? 'w-28' : undefined}
       vacio={
         vacio ?? (
           <EmptyState
@@ -101,9 +129,13 @@ export default function EvaluacionesCualitativasAsesorTable({
         <>
           {casilla(fila)}
           <span className={ROTULO}>Ítem</span>
-          <Bloque nombre={fila.item.nombre} descripcion={fila.item.descripcion} />
+          <Bloque
+            nombre={fila.item.nombre}
+            descripcion={fila.item.descripcion}
+            partible={editable}
+          />
           <span className={ROTULO}>Criterio</span>
-          {criterioDe(fila, celdaCriterio)}
+          {criterioDe(fila, editable, celdaCriterio)}
         </>
       )}
     />

@@ -17,10 +17,10 @@ import { LIMITES, textoRequerido } from '../../../shared/validation';
 import { useModificarItemCuantitativoAsesor } from '../hooks/useModificarItemCuantitativoAsesor';
 import type { ItemCuantitativoAsesor } from '../models/ItemCuantitativoAsesor';
 import { ITEM_CUANTITATIVO_ASESOR_NO_ENCONTRADO } from '../utils/codigos-error-evaluaciones';
+import DatosItemCuantitativoAsesor from './DatosItemCuantitativoAsesor';
 
 const ID_FORMULARIO = 'modificar-item-cuantitativo-asesor';
 const ETIQUETAS_CAMPO = { descripcion: 'Descripción' };
-
 const schema = z.object({
   descripcion: textoRequerido(LIMITES.ITEM_CUANTITATIVO_ASESOR_DESCRIPCION_MAX),
 });
@@ -115,11 +115,9 @@ export default function ModificarItemCuantitativoAsesorPanel({ item, onCerrar }:
         className="flex flex-col gap-6"
       >
         <FormSection titulo="Datos del ítem">
-          <Field etiqueta="Nombre">
-            {(campo) => (
-              <input {...campo} type="text" readOnly value={item.nombre} className="field-input" />
-            )}
-          </Field>
+          <DatosItemCuantitativoAsesor item={item} />
+        </FormSection>
+        <FormSection titulo="Datos que puedes cambiar">
           <Field
             etiqueta={ETIQUETAS_CAMPO.descripcion}
             error={errors.descripcion?.message}

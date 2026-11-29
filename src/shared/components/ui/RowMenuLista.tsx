@@ -3,6 +3,7 @@ import type { KeyboardEvent, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import type { LucideIcon } from 'lucide-react';
 import { useClicFuera } from '../../hooks/useClicFuera';
+import { ANCHO_INICIAL, indiceDestino, itemsHabilitados, posicionar } from './row-menu-posicion';
 
 export interface AccionMenu {
   etiqueta: string;
@@ -12,37 +13,13 @@ export interface AccionMenu {
   deshabilitada?: boolean;
 }
 
-const ANCHO_MENU = 224;
-const SEPARACION = 4;
-const MARGEN = 8;
-
-const MENU = 'fixed z-40 w-56 rounded-xl border border-border bg-surface p-1.5 shadow-dropdown';
+const MENU =
+  'fixed z-40 w-max min-w-56 max-w-[calc(100vw-1rem)] rounded-xl border border-border bg-surface p-1.5 shadow-dropdown';
 const ITEM =
-  'flex h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm disabled:cursor-not-allowed disabled:opacity-50 sm:h-10';
+  'flex h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50 sm:h-10';
 const ITEM_NORMAL = 'text-on-surface enabled:hover:bg-muted';
 const ITEM_PELIGRO = 'text-danger-muted-foreground enabled:hover:bg-danger-muted';
 const SEPARADOR = 'my-1.5 h-px bg-border';
-
-function itemsHabilitados(menu: HTMLElement | null): HTMLButtonElement[] {
-  if (!menu) return [];
-  return [...menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')];
-}
-
-function indiceDestino(tecla: string, actual: number, total: number): number | null {
-  if (tecla === 'ArrowDown') return (actual + 1) % total;
-  if (tecla === 'ArrowUp') return actual < 0 ? total - 1 : (actual - 1 + total) % total;
-  if (tecla === 'Home') return 0;
-  return tecla === 'End' ? total - 1 : null;
-}
-
-function posicionar(ancla: DOMRect, alto: number) {
-  const izquierdaMaxima = window.innerWidth - ANCHO_MENU - MARGEN;
-  const left = Math.max(MARGEN, Math.min(ancla.right - ANCHO_MENU, izquierdaMaxima));
-  const debajo = ancla.bottom + SEPARACION;
-  const cabeDebajo = debajo + alto <= window.innerHeight - MARGEN;
-  const top = cabeDebajo ? debajo : Math.max(MARGEN, ancla.top - SEPARACION - alto);
-  return { top, left };
-}
 
 interface Props {
   id: string;
@@ -64,11 +41,17 @@ export default function RowMenuLista({
   onCerrar,
 }: Props) {
   const menu = useRef<HTMLDivElement>(null);
-  const [posicion, setPosicion] = useState(() => posicionar(ancla, 0));
+  const [posicion, setPosicion] = useState(() => posicionar(ancla, 0, ANCHO_INICIAL));
   const primeraPeligro = acciones.findIndex((accion) => accion.peligro);
 
   useLayoutEffect(() => {
-    setPosicion(posicionar(ancla, menu.current?.offsetHeight ?? 0));
+    setPosicion(
+      posicionar(
+        ancla,
+        menu.current?.offsetHeight ?? 0,
+        menu.current?.offsetWidth || ANCHO_INICIAL,
+      ),
+    );
   }, [ancla]);
 
   useEffect(() => {

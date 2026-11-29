@@ -36,3 +36,11 @@ export function mensajeErrorRegistroEvaluacionesCualitativas(
   }
   return getApiErrorMessage(err, 'Inténtalo nuevamente.');
 }
+
+export function mensajeExitoRegistroEvaluacionesCualitativas(
+  total: number,
+  proyecto: string,
+): string {
+  const verbo = total === 1 ? 'Se registró' : 'Se registraron';
+  return `${verbo} ${total} ${total === 1 ? 'valoración' : 'valoraciones'} de ${proyecto}.`;
+}

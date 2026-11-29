@@ -34,6 +34,8 @@ export function useBorradorEvaluacionesCuantitativasAsesor({
     ({ item, pendiente }) => pendiente && (borrador[item.id] ?? '').trim() !== '',
   );
 
+  const validas = elegidas.filter(({ item }) => !mensajePuntaje(item, borrador[item.id] ?? ''));
+
   function limpiar() {
     setBorrador({});
     setErrores({});
@@ -109,7 +111,8 @@ export function useBorradorEvaluacionesCuantitativasAsesor({
   return {
     borrador,
     errores,
-    cantidad: elegidas.length,
+    cantidad: validas.length,
+    hayBorrador: elegidas.length > 0,
     cambiar,
     validarFila,
     registrar,

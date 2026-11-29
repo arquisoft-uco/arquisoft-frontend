@@ -41,6 +41,7 @@ export default function RegistrarItemCualitativoAsesorPanel({ onCerrar }: Props)
     resolver: zodResolver(registrarItemCualitativoAsesorSchema),
     defaultValues: { nombre: '', descripcion: '', peso: '' },
     mode: 'onTouched',
+    shouldFocusError: false,
   });
 
   const { mutate, isPending, reset: resetMutation } = useRegistrarItemCualitativoAsesor();
@@ -55,6 +56,12 @@ export default function RegistrarItemCualitativoAsesorPanel({ onCerrar }: Props)
   function irAlCampo(campo: string) {
     const destino = CAMPOS.find((c) => c === campo);
     if (destino) setFocus(destino);
+  }
+
+  function alFallar(errs: typeof errors) {
+    setResumenVisible(true);
+    const primero = resumirErrores(errs, ETIQUETAS_CAMPO)[0]?.campo;
+    if (primero) irAlCampo(primero);
   }
 
   function enviar(values: RegistrarItemCualitativoAsesorValues) {
@@ -106,7 +113,7 @@ export default function RegistrarItemCualitativoAsesorPanel({ onCerrar }: Props)
         aria-label="Registro de ítem cualitativo del asesor"
         noValidate
         aria-busy={isPending}
-        onSubmit={handleSubmit(enviar, () => setResumenVisible(true))}
+        onSubmit={handleSubmit(enviar, alFallar)}
         className="flex flex-col gap-6"
       >
         <RegistrarItemCualitativoAsesorCampos

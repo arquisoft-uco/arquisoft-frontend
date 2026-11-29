@@ -69,6 +69,10 @@ export function useBorradorEvaluacionesCuantitativasJurado({
   const elegidas = filas.filter(
     ({ item, pendiente }) => pendiente && estaElegida(borrador[item.id] ?? VACIA),
   );
+  const validas = elegidas.filter(({ item }) => {
+    const delItem = validarValoracion(item, borrador[item.id] ?? VACIA);
+    return !delItem.puntaje && !delItem.observacion;
+  });
   const nombresPorId = new Map(filas.map(({ item }) => [item.id, item.nombre]));
 
   function limpiarBorrador() {
@@ -157,7 +161,8 @@ export function useBorradorEvaluacionesCuantitativasJurado({
   return {
     borrador,
     errores,
-    cantidad: elegidas.length,
+    cantidad: validas.length,
+    hayBorrador: elegidas.length > 0,
     cambiar,
     validarFila,
     registrar,

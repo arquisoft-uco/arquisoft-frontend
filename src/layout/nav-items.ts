@@ -122,6 +122,15 @@ export const CAPACIDAD_POR_RUTA: Record<string, Capacidad> = Object.fromEntries(
   NAV_ITEMS.filter((item) => item.capacidad).map((item) => [item.path.slice(1), item.capacidad!]),
 );
 
+export function moduloDeLaRuta(
+  pathname: string,
+  items: NavItem[] = NAV_ITEMS,
+): NavItem | undefined {
+  return items
+    .filter((item) => pathname === item.path || pathname.startsWith(`${item.path}/`))
+    .sort((a, b) => b.path.length - a.path.length)[0];
+}
+
 export function estaDisponible(item: NavItem): boolean {
   return item.disponible !== false;
 }

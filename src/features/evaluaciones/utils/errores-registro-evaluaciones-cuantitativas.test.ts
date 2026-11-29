@@ -96,6 +96,9 @@ describe('mensajes de éxito y de observaciones faltantes', () => {
     expect(mensajeExitoRegistroEvaluacionesCuantitativas(2, 0, 'Proyecto X')).toBe(
       'Se registraron 2 valoraciones de Proyecto X.',
     );
+    expect(mensajeExitoRegistroEvaluacionesCuantitativas(1, 0, 'Proyecto X')).toBe(
+      'Se registró 1 valoración de Proyecto X.',
+    );
     expect(mensajeExitoRegistroEvaluacionesCuantitativas(1, 1, 'Proyecto X')).toBe(
       'Se registraron 1 valoración y 1 observación de Proyecto X.',
     );

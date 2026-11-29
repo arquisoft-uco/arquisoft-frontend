@@ -68,6 +68,7 @@ const COLUMNAS: ColumnaTabla<Evaluacion>[] = [
   {
     id: 'notaFinal',
     encabezado: 'Nota final',
+    compacta: true,
     celda: (evaluacion) => (
       <NotaEvaluacion
         valor={evaluacion.notas.notaFinal}

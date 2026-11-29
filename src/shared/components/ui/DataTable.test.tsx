@@ -129,4 +129,43 @@ describe('DataTable', () => {
     // Assert
     expect(alAbrir).toHaveBeenCalledWith(LUIS.id);
   });
+
+  it('una columna compacta conserva su encabezado y sus celdas', () => {
+    // Arrange
+    const columnas: ColumnaTabla<Persona>[] = [
+      { id: 'nombre', encabezado: 'Nombre', celda: (persona) => persona.nombre },
+      { id: 'ciudad', encabezado: 'Valor máximo', compacta: true, celda: (p) => p.ciudad },
+    ];
+
+    // Act
+    renderizar({ columnas });
+
+    // Assert
+    expect(screen.getByRole('columnheader', { name: 'Valor máximo' })).toBeInTheDocument();
+    expect(within(screen.getByRole('table')).getByText('Bogotá')).toBeInTheDocument();
+  });
+
+  it('con ancho y anchoAcciones conserva encabezados, celdas y acciones', () => {
+    // Arrange
+    const columnas: ColumnaTabla<Persona>[] = [
+      { id: 'nombre', encabezado: 'Nombre', ancho: 'w-28', celda: (persona) => persona.nombre },
+      { id: 'ciudad', encabezado: 'Ciudad', celda: (persona) => persona.ciudad },
+    ];
+
+    // Act
+    renderizar({
+      columnas,
+      acciones: () => <button type="button">Abrir</button>,
+      encabezadoAcciones: 'Acciones',
+      anchoAcciones: 'w-56',
+    });
+
+    // Assert
+    const tabla = within(screen.getByRole('table'));
+    for (const encabezado of ['Nombre', 'Ciudad', 'Acciones']) {
+      expect(tabla.getByRole('columnheader', { name: encabezado })).toBeInTheDocument();
+    }
+    expect(tabla.getByText('Bogotá')).toBeInTheDocument();
+    expect(tabla.getAllByRole('button', { name: 'Abrir' }).length).toBeGreaterThan(0);
+  });
 });

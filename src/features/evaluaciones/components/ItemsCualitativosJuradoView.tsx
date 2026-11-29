@@ -37,25 +37,22 @@ export default function ItemsCualitativosJuradoView() {
         <p className="text-sm text-on-surface-secondary">
           Criterios con los que el jurado valora cada proyecto.
         </p>
-        <Button
-          variante="fantasma"
-          tamano="sm"
-          icono={ListChecks}
-          className="header-action"
-          aria-haspopup="dialog"
-          onClick={() => setPanel({ tipo: 'criterios' })}
-        >
-          Ver criterios
-        </Button>
-        {esAdministrador && (
+        <div className="header-action actions-row">
           <Button
-            icono={Plus}
-            className="header-action"
-            onClick={() => setPanel({ tipo: 'registrar' })}
+            variante="fantasma"
+            tamano="sm"
+            icono={ListChecks}
+            aria-haspopup="dialog"
+            onClick={() => setPanel({ tipo: 'criterios' })}
           >
-            Registrar ítem
+            Ver criterios
           </Button>
-        )}
+          {esAdministrador && (
+            <Button icono={Plus} onClick={() => setPanel({ tipo: 'registrar' })}>
+              Registrar ítem
+            </Button>
+          )}
+        </div>
       </div>
 
       {isLoading && <Skeleton variante="tabla" etiqueta="Cargando ítems cualitativos del jurado" />}

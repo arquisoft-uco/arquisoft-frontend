@@ -20,6 +20,7 @@ interface Props {
   seleccionadas: string[];
   onSeleccionarTodas: () => void;
   onLimpiarSeleccion: () => void;
+  nombresPorId?: ReadonlyMap<string, string>;
 }
 
 export default function OmitirEvaluacionesCualitativasAsesorBarra({
@@ -28,6 +29,7 @@ export default function OmitirEvaluacionesCualitativasAsesorBarra({
   seleccionadas,
   onSeleccionarTodas,
   onLimpiarSeleccion,
+  nombresPorId,
 }: Props) {
   const [confirmando, setConfirmando] = useState(false);
   const omitir = useOmitirEvaluacionesCualitativasAsesor(evaluacionAsesorId);
@@ -35,6 +37,10 @@ export default function OmitirEvaluacionesCualitativasAsesorBarra({
   const cantidad = seleccionadas.length;
   const todas = cantidad > 0 && cantidad === idsTodas.length;
   const sustantivo = cantidad === 1 ? 'evaluación cualitativa' : 'evaluaciones cualitativas';
+  const nombre = cantidad === 1 ? nombresPorId?.get(seleccionadas[0]) : undefined;
+  const titulo = nombre
+    ? `¿Omitir la evaluación de «${nombre}»?`
+    : `¿Omitir ${cantidad} ${sustantivo}?`;
   if (casilla.current) casilla.current.indeterminate = cantidad > 0 && !todas;
 
   function confirmar() {
@@ -79,7 +85,7 @@ export default function OmitirEvaluacionesCualitativasAsesorBarra({
       </Button>
       {confirmando && (
         <ConfirmDialog
-          titulo={`¿Omitir ${cantidad} ${sustantivo}?`}
+          titulo={titulo}
           consecuencias={['Se quitarán de tu evaluación.', 'No se puede deshacer.']}
           labelConfirmar="Omitir"
           variante="peligro"

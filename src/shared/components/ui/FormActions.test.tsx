@@ -65,17 +65,17 @@ describe('FormActions', () => {
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 
-  it('el botón secundario dice «Cerrar» sin cambios y «Cancelar» con ellos, llama a onCancelar y se deshabilita enviando', async () => {
+  it('el botón secundario dice siempre «Cancelar», con y sin cambios, llama a onCancelar y se deshabilita enviando', async () => {
     // Arrange
     const user = userEvent.setup();
     const onCancelar = vi.fn();
     const { rerender } = render(<FormActions accion="Guardar cambios" onCancelar={onCancelar} />);
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
-    expect(screen.queryByRole('button', { name: 'Cancelar' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Cerrar' })).not.toBeInTheDocument();
     expect(onCancelar).toHaveBeenCalledTimes(1);
 
     // Act
@@ -101,7 +101,7 @@ describe('FormActions', () => {
 
     // Assert
     expect(screen.getByText('Sin cambios')).toBeInTheDocument();
-    expect(screen.getByRole('button')).toHaveTextContent('Cerrar');
+    expect(screen.getByRole('button')).toHaveTextContent('Cancelar');
 
     // Act
     rerender(<FormActions sucio onCancelar={vi.fn()} />);
