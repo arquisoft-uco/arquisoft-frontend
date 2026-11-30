@@ -4,7 +4,10 @@ import type { CriterioItemCualitativoJurado } from '../models/CriterioItemCualit
 import type { ItemCualitativoJurado } from '../models/ItemCualitativoJurado';
 import type { ItemEvaluacion } from '../models/ItemEvaluacion';
 import type { ParEvaluacionCualitativaJurado } from '../models/ParEvaluacionCualitativaJurado';
-import { mensajeErrorRegistroEvaluacionesCualitativas } from '../utils/errores-registro-evaluaciones-cualitativas';
+import {
+  mensajeErrorRegistroEvaluacionesCualitativas,
+  mensajeExitoRegistroEvaluacionesCualitativas,
+} from '../utils/errores-registro-evaluaciones-cualitativas';
 import { registrarEvaluacionesCualitativasJuradoSchema } from '../utils/registrar-evaluaciones-cualitativas-jurado-schema';
 import { useRegistrarEvaluacionesCualitativasJurado } from './useRegistrarEvaluacionesCualitativasJurado';
 
@@ -60,7 +63,7 @@ export function useBorradorEvaluacionesCualitativasJurado({
         const total = pares.length;
         toast.success(
           'Evaluación registrada',
-          `Se registraron ${total} ${total === 1 ? 'valoración' : 'valoraciones'} de ${proyecto}.`,
+          mensajeExitoRegistroEvaluacionesCualitativas(total, proyecto),
         );
         setBorrador({});
       },

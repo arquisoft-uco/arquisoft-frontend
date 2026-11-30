@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef } from 'react';
-import Button from '../../../../shared/components/ui/Button';
 import ErrorState from '../../../../shared/components/ui/ErrorState';
 import { getApiErrorMessage } from '../../../../shared/utils/api-error';
 import { useBorradorEvaluacionesCuantitativasAsesor } from '../../hooks/useBorradorEvaluacionesCuantitativasAsesor';
 import type { useItemsCuantitativosPendientesAsesor } from '../../hooks/useItemsCuantitativosPendientesAsesor';
 import { enfocarElementoVisible } from '../../utils/enfocar-visible';
+import AccionesRegistroValoraciones from '../AccionesRegistroValoraciones';
 import EstadoItemsCuantitativosAsesorTable from './EstadoItemsCuantitativosAsesorTable';
 
 const RAIZ = 'flex flex-col gap-4';
@@ -61,26 +61,25 @@ export default function ItemsPorEvaluarCuantitativosAsesorSeccion({
           Ítems del catálogo
         </h2>
         {puedeRegistrar && (
-          <div className="header-action actions-row">
-            {cantidad > 0 && (
-              <Button variante="secundario" disabled={enviando} onClick={borrador.descartar}>
-                Descartar selección
-              </Button>
-            )}
-            <Button
-              cargando={enviando}
-              disabled={cantidad === 0}
-              aria-describedby={cantidad === 0 ? idRazon : undefined}
-              onClick={registrar}
-            >
-              {enviando ? 'Registrando…' : `Registrar valoraciones (${cantidad})`}
-            </Button>
-          </div>
+          <AccionesRegistroValoraciones
+            cantidad={cantidad}
+            hayBorrador={borrador.hayBorrador}
+            enviando={enviando}
+            idRazon={idRazon}
+            onDescartar={borrador.descartar}
+            onRegistrar={registrar}
+          />
         )}
       </div>
-      {puedeRegistrar && cantidad === 0 && (
-        <p id={idRazon} className={RAZON}>
-          Escribe el puntaje de al menos un ítem pendiente.
+      {puedeRegistrar && (
+        <p
+          id={idRazon}
+          aria-hidden={cantidad > 0 ? true : undefined}
+          className={cantidad > 0 ? `${RAZON} invisible` : RAZON}
+        >
+          {borrador.hayBorrador && cantidad === 0
+            ? 'Corrige los puntajes marcados para poder registrar.'
+            : 'Escribe el puntaje de al menos un ítem pendiente.'}
         </p>
       )}
       {consulta.isError ? (

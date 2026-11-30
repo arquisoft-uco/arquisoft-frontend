@@ -3,7 +3,6 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ErrorSummary, { resumirErrores } from '../../../shared/components/ui/ErrorSummary';
 import FormActions from '../../../shared/components/ui/FormActions';
-import Notice from '../../../shared/components/ui/Notice';
 import SidePanel from '../../../shared/components/ui/SidePanel';
 import { toast } from '../../../shared/hooks/useToast';
 import {
@@ -17,6 +16,7 @@ import {
   registrarItemCuantitativoAsesorSchema,
   type RegistrarItemCuantitativoAsesorValues,
 } from '../utils/registrar-item-cuantitativo-asesor-schema';
+import AvisosCategoriasRegistroItem from './AvisosCategoriasRegistroItem';
 import RegistrarItemCuantitativoAsesorCampos, {
   ETIQUETAS_CAMPO,
 } from './RegistrarItemCuantitativoAsesorCampos';
@@ -49,13 +49,13 @@ export default function RegistrarItemCuantitativoAsesorPanel({ onCerrar }: Props
     resolver: zodResolver(registrarItemCuantitativoAsesorSchema),
     defaultValues: { nombre: '', descripcion: '', categoriaId: '', valor: '' },
     mode: 'onTouched',
+    shouldFocusError: false,
   });
 
   const categorias = useCategoriasItemCuantitativoAsesor();
   const { mutate, isPending, reset: resetMutation } = useRegistrarItemCuantitativoAsesor();
   const errores = resumenVisible ? resumirErrores(errors, ETIQUETAS_CAMPO) : [];
   const listaCategorias = categorias.data ?? [];
-  const sinCategorias = categorias.isSuccess && listaCategorias.length === 0;
 
   function cerrar() {
     reset();
@@ -66,6 +66,12 @@ export default function RegistrarItemCuantitativoAsesorPanel({ onCerrar }: Props
   function irAlCampo(campo: string) {
     const destino = campoDelFormulario(campo);
     if (destino) setFocus(destino);
+  }
+
+  function alFallar(errs: typeof errors) {
+    setResumenVisible(true);
+    const primero = resumirErrores(errs, ETIQUETAS_CAMPO)[0]?.campo;
+    if (primero) irAlCampo(primero);
   }
 
   function enviar(values: RegistrarItemCuantitativoAsesorValues) {
@@ -119,23 +125,10 @@ export default function RegistrarItemCuantitativoAsesorPanel({ onCerrar }: Props
         aria-label="Registro de ítem cuantitativo"
         noValidate
         aria-busy={isPending}
-        onSubmit={handleSubmit(enviar, () => setResumenVisible(true))}
+        onSubmit={handleSubmit(enviar, alFallar)}
         className="flex flex-col gap-6"
       >
-        {categorias.isError && (
-          <Notice
-            variante="advertencia"
-            titulo="No se pudieron cargar las categorías"
-            accion={{ etiqueta: 'Reintentar', onClick: () => void categorias.refetch() }}
-          >
-            Sin categoría no es posible registrar el ítem.
-          </Notice>
-        )}
-        {sinCategorias && (
-          <Notice variante="info">
-            Aún no hay categorías registradas. Se necesita al menos una para registrar un ítem.
-          </Notice>
-        )}
+        <AvisosCategoriasRegistroItem categorias={categorias} />
         <RegistrarItemCuantitativoAsesorCampos
           register={register}
           errors={errors}

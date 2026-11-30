@@ -57,7 +57,8 @@ export function mensajeExitoRegistroEvaluacionesCuantitativas(
     total > 0 ? contar(total, 'valoración', 'valoraciones') : '',
     totalObservaciones > 0 ? contar(totalObservaciones, 'observación', 'observaciones') : '',
   ];
-  return `Se registraron ${partes.filter(Boolean).join(' y ')} de ${proyecto}.`;
+  const verbo = total + totalObservaciones === 1 ? 'Se registró' : 'Se registraron';
+  return `${verbo} ${partes.filter(Boolean).join(' y ')} de ${proyecto}.`;
 }
 
 export function mensajeObservacionesFaltantes(faltan: number): string {

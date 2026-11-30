@@ -39,7 +39,7 @@ export default function FormActions({
       </p>
       <div className="actions-row">
         <Button variante="secundario" onClick={onCancelar} disabled={enviando}>
-          {sucio ? 'Cancelar' : 'Cerrar'}
+          Cancelar
         </Button>
         {accion && (
           <Button type="submit" form={formId} cargando={enviando} disabled={sinCambios}>

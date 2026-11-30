@@ -3,12 +3,16 @@ import userEvent from '@testing-library/user-event';
 import { AxiosError, AxiosHeaders } from 'axios';
 import { render, screen, waitFor } from '../../../test-utils/render';
 import ModificarItemCuantitativoAsesorPanel from './ModificarItemCuantitativoAsesorPanel';
+import { useCategoriasItemCuantitativoAsesor } from '../hooks/useCategoriasItemCuantitativoAsesor';
 import { useModificarItemCuantitativoAsesor } from '../hooks/useModificarItemCuantitativoAsesor';
 import { toast } from '../../../shared/hooks/useToast';
 import { LIMITES, MENSAJES_VALIDACION } from '../../../shared/validation';
 import type { ApiError } from '../../../shared/models/api-response';
 import type { ItemCuantitativoAsesor } from '../models/ItemCuantitativoAsesor';
 
+vi.mock('../hooks/useCategoriasItemCuantitativoAsesor', () => ({
+  useCategoriasItemCuantitativoAsesor: vi.fn(),
+}));
 vi.mock('../hooks/useModificarItemCuantitativoAsesor', () => ({
   useModificarItemCuantitativoAsesor: vi.fn(),
 }));
@@ -42,6 +46,7 @@ type MutateOptions = {
 };
 
 type Mutacion = ReturnType<typeof useModificarItemCuantitativoAsesor>;
+type Categorias = ReturnType<typeof useCategoriasItemCuantitativoAsesor>;
 
 function mockMutacion(mutate = vi.fn(), isPending = false) {
   useModificarMock.mockReturnValue({
@@ -55,6 +60,10 @@ function mockMutacion(mutate = vi.fn(), isPending = false) {
 describe('ModificarItemCuantitativoAsesorPanel', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(useCategoriasItemCuantitativoAsesor).mockReturnValue({
+      isLoading: false,
+      data: [{ id: 'c-1', nombre: 'Redacción', descripcion: '' }],
+    } as Partial<Categorias> as Categorias);
   });
 
   it('precarga la descripción, muestra el nombre en solo lectura y limita la longitud con LIMITES', () => {
@@ -65,8 +74,11 @@ describe('ModificarItemCuantitativoAsesorPanel', () => {
     render(<ModificarItemCuantitativoAsesorPanel item={ITEM} onCerrar={vi.fn()} />);
 
     // Assert
-    expect(screen.getByLabelText('Nombre')).toHaveValue(ITEM.nombre);
-    expect(screen.getByLabelText('Nombre')).toHaveAttribute('readonly');
+    expect(screen.queryByRole('textbox', { name: 'Nombre' })).not.toBeInTheDocument();
+    expect(screen.getByText(ITEM.nombre)).toBeInTheDocument();
+    expect(screen.getByText('Redacción')).toBeInTheDocument();
+    expect(screen.getByText(String(ITEM.valor))).toBeInTheDocument();
+    expect(screen.getByLabelText('Descripción')).toHaveFocus();
     expect(screen.getByLabelText('Descripción')).toHaveValue(ITEM.descripcion);
     expect(screen.getByLabelText('Descripción')).toHaveAttribute(
       'maxlength',
@@ -191,7 +203,7 @@ describe('ModificarItemCuantitativoAsesorPanel', () => {
     render(<ModificarItemCuantitativoAsesorPanel item={ITEM} onCerrar={onCerrar} />);
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(onCerrar).toHaveBeenCalledTimes(1);

@@ -6,13 +6,13 @@ import { useCriteriosItemCualitativoAsesor } from '../../hooks/useCriteriosItemC
 import { useEdicionCriterioEnLineaAsesor } from '../../hooks/useEdicionCriterioEnLineaAsesor';
 import type { EvaluacionCualitativaAsesor } from '../../models/EvaluacionCualitativaAsesor';
 import { enfocarElementoVisible } from '../../utils/enfocar-visible';
-import EditorCriterioEnLinea from '../EditorCriterioEnLinea';
+import EditorCriterioEnLinea, { BotonesEdicionEnLinea } from '../EditorCriterioEnLinea';
 import ConsultarEvaluacionesCualitativasAsesor from './ConsultarEvaluacionesCualitativasAsesor';
 import type { ConsultaCualitativasAsesor } from './ConsultarEvaluacionesCualitativasAsesor';
 import OmitirEvaluacionesCualitativasAsesorBarra from './OmitirEvaluacionesCualitativasAsesorBarra';
 
 const RAIZ = 'flex flex-col gap-4';
-const ACCIONES = 'flex shrink-0 items-center justify-end gap-1';
+const ACCIONES = 'flex min-w-[5rem] shrink-0 items-center justify-end gap-1';
 
 interface Props {
   evaluacionAsesorId: string;
@@ -36,6 +36,9 @@ export default function EvaluacionesCualitativasRealizadasAsesorPanel({
   const { edicion, iniciar, cambiar, cancelar, guardar, guardando } =
     useEdicionCriterioEnLineaAsesor(evaluacionAsesorId);
   const idsTodas = (consulta.data ?? []).map((fila) => fila.item.id);
+  const nombresPorId = new Map(
+    (consulta.data ?? []).map((fila) => [fila.item.id, fila.item.nombre]),
+  );
   const seleccionadas = marcados.filter((id) => idsTodas.includes(id));
   const filaEnEdicion = edicion?.filaId ?? null;
 
@@ -61,14 +64,20 @@ export default function EvaluacionesCualitativasRealizadasAsesorPanel({
         error={edicion.error}
         guardando={guardando}
         onCambiar={cambiar}
-        onGuardar={guardar}
         onCancelar={cancelar}
       />
     ) : null;
 
-  const acciones = (fila: EvaluacionCualitativaAsesor) =>
-    edicion?.filaId === fila.id ? null : (
-      <div className={ACCIONES}>
+  const acciones = (fila: EvaluacionCualitativaAsesor) => (
+    <div className={ACCIONES}>
+      {edicion?.filaId === fila.id ? (
+        <BotonesEdicionEnLinea
+          nombreItem={edicion.nombreItem}
+          guardando={guardando}
+          onGuardar={guardar}
+          onCancelar={cancelar}
+        />
+      ) : (
         <IconButton
           etiqueta={`Cambiar criterio del ítem ${fila.item.nombre}`}
           icono={Pencil}
@@ -77,13 +86,15 @@ export default function EvaluacionesCualitativasRealizadasAsesorPanel({
           disabled={!criterios.data}
           onClick={() => iniciar(fila)}
         />
-      </div>
-    );
+      )}
+    </div>
+  );
 
   return (
     <div ref={raiz} className={RAIZ}>
       {!finalizada && idsTodas.length > 0 && (
         <OmitirEvaluacionesCualitativasAsesorBarra
+          nombresPorId={nombresPorId}
           evaluacionAsesorId={evaluacionAsesorId}
           idsTodas={idsTodas}
           seleccionadas={seleccionadas}

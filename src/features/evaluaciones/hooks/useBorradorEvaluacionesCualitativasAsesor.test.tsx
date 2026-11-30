@@ -106,7 +106,7 @@ describe('useBorradorEvaluacionesCualitativasAsesor', () => {
     // Assert
     expect(toast.success).toHaveBeenCalledWith(
       'Evaluación registrada',
-      'Se registraron 1 valoración de Proyecto Alfa.',
+      'Se registró 1 valoración de Proyecto Alfa.',
     );
     expect(result.current.borrador).toEqual({});
     expect(result.current.cantidad).toBe(0);

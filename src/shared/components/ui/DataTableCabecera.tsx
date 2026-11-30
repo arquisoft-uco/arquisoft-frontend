@@ -14,10 +14,13 @@ export interface ColumnaTabla<T> {
   celda: (fila: T) => ReactNode;
   ordenable?: boolean;
   clave?: string;
+  compacta?: boolean;
+  ancho?: string;
 }
 
 const CABECERA = 'bg-surface-secondary text-xs font-semibold text-on-surface-secondary';
 const TH = 'px-4 py-3 font-semibold';
+export const COMPACTA = 'w-px whitespace-nowrap';
 const TH_ACCIONES = 'px-4 py-3 text-right font-semibold';
 const ORDEN =
   '-ml-2 inline-flex h-8 items-center gap-1.5 rounded-lg px-2 font-semibold hover:bg-muted hover:text-on-surface';
@@ -27,6 +30,11 @@ function IconoOrden({ direccion }: { direccion?: DireccionOrden }) {
   if (direccion === 'ASC') return <ArrowUp size={14} aria-hidden />;
   if (direccion === 'DESC') return <ArrowDown size={14} aria-hidden />;
   return <ArrowUpDown size={14} aria-hidden className={ICONO_SIN_ORDEN} />;
+}
+
+function claseTh<T>(columna: ColumnaTabla<T>) {
+  if (columna.ancho) return [TH, columna.ancho].join(' ');
+  return columna.compacta ? [TH, COMPACTA].join(' ') : TH;
 }
 
 function ariaSort(direccion?: DireccionOrden): 'ascending' | 'descending' | 'none' {
@@ -40,6 +48,7 @@ interface Props<T> {
   onOrdenar?: (clave: string, direccion: DireccionOrden) => void;
   conAcciones: boolean;
   encabezadoAcciones?: string;
+  anchoAcciones?: string;
 }
 
 export default function DataTableCabecera<T>({
@@ -48,6 +57,7 @@ export default function DataTableCabecera<T>({
   onOrdenar,
   conAcciones,
   encabezadoAcciones,
+  anchoAcciones,
 }: Props<T>) {
   return (
     <thead className={CABECERA}>
@@ -55,7 +65,7 @@ export default function DataTableCabecera<T>({
         {columnas.map((columna) => {
           if (!columna.ordenable) {
             return (
-              <th key={columna.id} scope="col" className={TH}>
+              <th key={columna.id} scope="col" className={claseTh(columna)}>
                 {columna.encabezado}
               </th>
             );
@@ -64,7 +74,12 @@ export default function DataTableCabecera<T>({
           const direccion = orden?.clave === clave ? orden.direccion : undefined;
           const siguiente: DireccionOrden = direccion === 'ASC' ? 'DESC' : 'ASC';
           return (
-            <th key={columna.id} scope="col" aria-sort={ariaSort(direccion)} className={TH}>
+            <th
+              key={columna.id}
+              scope="col"
+              aria-sort={ariaSort(direccion)}
+              className={claseTh(columna)}
+            >
               <button type="button" onClick={() => onOrdenar?.(clave, siguiente)} className={ORDEN}>
                 {columna.encabezado}
                 <IconoOrden direccion={direccion} />
@@ -73,7 +88,12 @@ export default function DataTableCabecera<T>({
           );
         })}
         {conAcciones && (
-          <th scope="col" className={encabezadoAcciones ? TH_ACCIONES : TH}>
+          <th
+            scope="col"
+            className={[encabezadoAcciones ? TH_ACCIONES : TH, anchoAcciones ?? '']
+              .join(' ')
+              .trim()}
+          >
             {encabezadoAcciones ?? <span className="sr-only">Acciones</span>}
           </th>
         )}

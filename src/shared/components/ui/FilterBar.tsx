@@ -16,7 +16,7 @@ const FILA = 'flex flex-wrap gap-3';
 const CONTADOR =
   'inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-primary-foreground';
 const CHIPS =
-  'flex gap-2 overflow-x-auto -mx-4 px-4 py-1 -my-1 sm:mx-0 sm:my-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0';
+  'scroll-sin-barra flex gap-2 overflow-x-auto -mx-4 px-4 py-1 -my-1 sm:mx-0 sm:my-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0';
 
 interface Props {
   busqueda?: ComponentProps<typeof FilterBarBusqueda>;

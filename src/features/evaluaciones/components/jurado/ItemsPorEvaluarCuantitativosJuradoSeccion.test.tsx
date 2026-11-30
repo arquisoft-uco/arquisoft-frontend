@@ -37,6 +37,7 @@ function borrador(parcial: Partial<Borrador> = {}) {
     borrador: {},
     errores: {},
     cantidad: 0,
+    hayBorrador: false,
     cambiar: vi.fn(),
     validarFila: vi.fn(),
     registrar: vi.fn(() => null),

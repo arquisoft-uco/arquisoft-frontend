@@ -13,7 +13,6 @@ interface Props {
   error?: string;
   guardando: boolean;
   onCambiar: (criterioId: string) => void;
-  onGuardar: () => void;
   onCancelar: () => void;
 }
 
@@ -24,7 +23,6 @@ export default function EditorCriterioEnLinea({
   error,
   guardando,
   onCambiar,
-  onGuardar,
   onCancelar,
 }: Props) {
   const idError = `${useId()}-error`;
@@ -55,19 +53,6 @@ export default function EditorCriterioEnLinea({
             </option>
           ))}
         </select>
-        <IconButton
-          etiqueta={`Guardar criterio de ${nombreItem}`}
-          icono={Check}
-          tono="primario"
-          disabled={guardando}
-          onClick={onGuardar}
-        />
-        <IconButton
-          etiqueta={`Cancelar cambio de criterio de ${nombreItem}`}
-          icono={X}
-          disabled={guardando}
-          onClick={onCancelar}
-        />
       </div>
       {error && (
         <p id={idError} role="alert" className={ERROR}>
@@ -76,5 +61,37 @@ export default function EditorCriterioEnLinea({
         </p>
       )}
     </div>
+  );
+}
+
+interface PropsBotones {
+  nombreItem: string;
+  guardando: boolean;
+  onGuardar: () => void;
+  onCancelar: () => void;
+}
+
+export function BotonesEdicionEnLinea({
+  nombreItem,
+  guardando,
+  onGuardar,
+  onCancelar,
+}: PropsBotones) {
+  return (
+    <>
+      <IconButton
+        etiqueta={`Guardar criterio de ${nombreItem}`}
+        icono={Check}
+        tono="primario"
+        disabled={guardando}
+        onClick={onGuardar}
+      />
+      <IconButton
+        etiqueta={`Cancelar cambio de criterio de ${nombreItem}`}
+        icono={X}
+        disabled={guardando}
+        onClick={onCancelar}
+      />
+    </>
   );
 }

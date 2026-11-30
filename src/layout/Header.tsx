@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu } from 'lucide-react';
+import IconButton from '../shared/components/ui/IconButton';
 import MenuCuenta from './MenuCuenta';
 import SelectorRol from './SelectorRol';
 import { useClicFuera } from '../shared/hooks/useClicFuera';
@@ -43,14 +44,7 @@ export default function Header({ onMenuToggle, isSidenavOpen }: Props) {
       </a>
 
       {!isSidenavOpen && (
-        <button
-          className="flex h-9 w-9 items-center justify-center rounded-lg text-on-surface-secondary transition-all duration-150 hover:bg-primary-muted hover:text-primary active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-          onClick={onMenuToggle}
-          aria-label="Abrir menú de navegación"
-          type="button"
-        >
-          <Menu size={19} aria-hidden />
-        </button>
+        <IconButton etiqueta="Abrir menú de navegación" icono={Menu} onClick={onMenuToggle} />
       )}
 
       <span className="flex-1" aria-hidden />

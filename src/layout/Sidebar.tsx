@@ -37,7 +37,7 @@ export default function Sidebar({ onClose }: Props) {
         />
 
         <button
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-on-surface-secondary transition-colors hover:bg-primary-muted hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
+          className="flex h-11 w-11 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-on-surface-secondary transition-colors hover:bg-primary-muted hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
           onClick={onClose}
           aria-label="Ocultar menú de navegación"
           type="button"

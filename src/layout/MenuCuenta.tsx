@@ -7,7 +7,7 @@ import { ETIQUETAS_ROL } from '../shared/models/rol';
 const BOTON =
   'flex h-11 w-11 items-center justify-center rounded-full transition-all duration-150 hover:shadow-md active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:h-9 sm:w-9';
 const MENU =
-  'animate-scale-in absolute right-0 top-full z-50 mt-1.5 min-w-[210px] overflow-hidden rounded-xl border border-white/40 bg-white/85 shadow-dropdown backdrop-blur-xl';
+  'animate-scale-in absolute right-0 top-full z-50 mt-1.5 min-w-[210px] overflow-hidden rounded-xl border border-border bg-surface shadow-dropdown';
 
 interface Props {
   abierto: boolean;

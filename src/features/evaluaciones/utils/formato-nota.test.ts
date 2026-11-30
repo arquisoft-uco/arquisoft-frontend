@@ -20,24 +20,24 @@ describe('desgloses de notas', () => {
   it('compone el texto con cada parte formateada y «—» donde falta', () => {
     // Act / Assert
     expect(textoDesgloseNotasEvaluacion({ notaAsesor: 4, notaJurados: 3.5, notaFinal: 3.75 })).toBe(
-      'Asesor 4,00 · Jurados 3,50',
+      'Asesor 4,00 · Jurados 3,50',
     );
     expect(
       textoDesgloseNotasEvaluacion({ notaAsesor: null, notaJurados: null, notaFinal: null }),
-    ).toBe('Asesor — · Jurados —');
+    ).toBe('Asesor — · Jurados —');
     expect(
       textoDesgloseNotasEvaluador({
         resumenCualitativo: 3.5,
         resumenCuantitativo: 4,
         notaAcumulada: 3.75,
       }),
-    ).toBe('Cualitativa 3,50 · Cuantitativa 4,00');
+    ).toBe('Cualitativa 3,50 · Cuantitativa 4,00');
     expect(
       textoDesgloseNotasEvaluador({
         resumenCualitativo: 0,
         resumenCuantitativo: null,
         notaAcumulada: null,
       }),
-    ).toBe('Cualitativa 0,00 · Cuantitativa —');
+    ).toBe('Cualitativa 0,00 · Cuantitativa —');
   });
 });

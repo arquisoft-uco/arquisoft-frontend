@@ -8,11 +8,11 @@ import type { EvaluacionCualitativaJurado } from '../../models/EvaluacionCualita
 import { enfocarElementoVisible } from '../../utils/enfocar-visible';
 import ConsultarEvaluacionesCualitativasJurado from '../ConsultarEvaluacionesCualitativasJurado';
 import type { ConsultaCualitativas } from '../ConsultarEvaluacionesCualitativasJurado';
-import EditorCriterioEnLinea from '../EditorCriterioEnLinea';
+import EditorCriterioEnLinea, { BotonesEdicionEnLinea } from '../EditorCriterioEnLinea';
 import OmitirEvaluacionesCualitativasJuradoBarra from './OmitirEvaluacionesCualitativasJuradoBarra';
 
 const RAIZ = 'flex flex-col gap-4';
-const ACCIONES = 'flex shrink-0 items-center justify-end gap-1';
+const ACCIONES = 'flex min-w-[5rem] shrink-0 items-center justify-end gap-1';
 
 interface Props {
   evaluacionJuradoId: string;
@@ -36,6 +36,7 @@ export default function EvaluacionesCualitativasRealizadasJuradoPanel({
   const { edicion, iniciar, cambiar, cancelar, guardar, guardando } =
     useEdicionCriterioEnLineaJurado(evaluacionJuradoId);
   const idsTodas = (consulta.data ?? []).map((fila) => fila.id);
+  const nombresPorId = new Map((consulta.data ?? []).map((fila) => [fila.id, fila.item.nombre]));
   const seleccionadas = marcados.filter((id) => idsTodas.includes(id));
   const filaEnEdicion = edicion?.filaId ?? null;
 
@@ -61,14 +62,20 @@ export default function EvaluacionesCualitativasRealizadasJuradoPanel({
         error={edicion.error}
         guardando={guardando}
         onCambiar={cambiar}
-        onGuardar={guardar}
         onCancelar={cancelar}
       />
     ) : null;
 
-  const acciones = (fila: EvaluacionCualitativaJurado) =>
-    edicion?.filaId === fila.id ? null : (
-      <div className={ACCIONES}>
+  const acciones = (fila: EvaluacionCualitativaJurado) => (
+    <div className={ACCIONES}>
+      {edicion?.filaId === fila.id ? (
+        <BotonesEdicionEnLinea
+          nombreItem={edicion.nombreItem}
+          guardando={guardando}
+          onGuardar={guardar}
+          onCancelar={cancelar}
+        />
+      ) : (
         <IconButton
           etiqueta={`Cambiar criterio del ítem ${fila.item.nombre}`}
           icono={Pencil}
@@ -77,13 +84,15 @@ export default function EvaluacionesCualitativasRealizadasJuradoPanel({
           disabled={!criterios.data}
           onClick={() => iniciar(fila)}
         />
-      </div>
-    );
+      )}
+    </div>
+  );
 
   return (
     <div ref={raiz} className={RAIZ}>
       {!finalizada && idsTodas.length > 0 && (
         <OmitirEvaluacionesCualitativasJuradoBarra
+          nombresPorId={nombresPorId}
           evaluacionJuradoId={evaluacionJuradoId}
           idsTodas={idsTodas}
           seleccionadas={seleccionadas}

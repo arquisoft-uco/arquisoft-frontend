@@ -127,11 +127,12 @@ describe('GestionarEvaluacionesCuantitativasAsesor', () => {
 
     // Act
     await user.type(campo, '99');
-    await user.click(screen.getByRole('button', { name: 'Registrar valoraciones (1)' }));
+    await user.tab();
 
     // Assert
     expect(campo).toHaveAttribute('aria-invalid', 'true');
-    expect(campo).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Registrar valoraciones (0)' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Descartar selección' })).toBeEnabled();
     expect(servicio.registrarEvaluacionesCuantitativasAsesor).not.toHaveBeenCalled();
 
     // Act

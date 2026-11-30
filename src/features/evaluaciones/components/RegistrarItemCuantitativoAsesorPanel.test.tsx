@@ -102,6 +102,7 @@ describe('RegistrarItemCuantitativoAsesorPanel', () => {
     expect(screen.getAllByText(MENSAJES_VALIDACION.seleccioneOpcion).length).toBeGreaterThan(0);
     expect(mutate).not.toHaveBeenCalled();
     expect(enviar()).toBeEnabled();
+    expect(screen.getByLabelText('Nombre')).toHaveFocus();
     expect(screen.getByLabelText('Nombre')).toHaveAttribute(
       'maxlength',
       String(LIMITES.ITEM_CUANTITATIVO_ASESOR_NOMBRE_MAX),
@@ -322,7 +323,7 @@ describe('RegistrarItemCuantitativoAsesorPanel', () => {
     render(<RegistrarItemCuantitativoAsesorPanel onCerrar={onCerrar} />);
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(onCerrar).toHaveBeenCalledTimes(1);

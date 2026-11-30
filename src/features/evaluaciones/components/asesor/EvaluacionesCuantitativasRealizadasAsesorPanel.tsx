@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { MessageSquare, Pencil } from 'lucide-react';
-import IconButton from '../../../../shared/components/ui/IconButton';
 import type { EvaluacionCuantitativaAsesor } from '../../models/EvaluacionCuantitativaAsesor';
 import { useEdicionPuntajeEnLineaAsesor } from '../../hooks/useEdicionPuntajeEnLineaAsesor';
 import type { ObservacionItemAsesor } from '../../models/ObservacionItemAsesor';
 import { enfocarElementoVisible } from '../../utils/enfocar-visible';
 import EditorPuntajeEnLinea from '../EditorPuntajeEnLinea';
+import AccionesFilaCuantitativaAsesor from './AccionesFilaCuantitativaAsesor';
 import ConsultarEvaluacionesCuantitativasAsesor from './ConsultarEvaluacionesCuantitativasAsesor';
 import type { ConsultaCuantitativasAsesor } from './ConsultarEvaluacionesCuantitativasAsesor';
 import ModificarObservacionItemAsesorPanel from './ModificarObservacionItemAsesorPanel';
@@ -14,7 +13,6 @@ import RegistrarObservacionItemAsesorPanel from './RegistrarObservacionItemAseso
 import ObservacionesEvaluacionCuantitativaAsesorPanel from './ObservacionesEvaluacionCuantitativaAsesorPanel';
 
 const RAIZ = 'flex flex-col gap-4';
-const ACCIONES = 'flex shrink-0 items-center justify-end gap-1';
 
 interface Props {
   evaluacionAsesorId: string;
@@ -43,6 +41,9 @@ export default function EvaluacionesCuantitativasRealizadasAsesorPanel({
   );
 
   const idsTodas = (consulta.data ?? []).map((fila) => fila.item.id);
+  const nombresPorId = new Map(
+    (consulta.data ?? []).map((fila) => [fila.item.id, fila.item.nombre]),
+  );
   const seleccionadas = marcados.filter((id) => idsTodas.includes(id));
 
   const filaEnEdicion = edicion?.filaId ?? null;
@@ -81,29 +82,19 @@ export default function EvaluacionesCuantitativasRealizadasAsesorPanel({
     ) : null;
 
   const acciones = (fila: EvaluacionCuantitativaAsesor) => (
-    <div className={ACCIONES}>
-      <IconButton
-        etiqueta={`Ver observaciones de ${fila.item.nombre}`}
-        icono={MessageSquare}
-        rotulo="Ver observaciones"
-        onClick={() => setFilaEnLectura(fila)}
-      />
-      {!finalizada && edicion?.filaId !== fila.id && (
-        <IconButton
-          etiqueta={`Cambiar puntaje del ítem ${fila.item.nombre}`}
-          icono={Pencil}
-          rotulo="Cambiar puntaje"
-          data-accion-fila={fila.id}
-          onClick={() => iniciar(fila)}
-        />
-      )}
-    </div>
+    <AccionesFilaCuantitativaAsesor
+      fila={fila}
+      puedeEditar={!finalizada && edicion?.filaId !== fila.id}
+      onVerObservaciones={() => setFilaEnLectura(fila)}
+      onEditar={() => iniciar(fila)}
+    />
   );
 
   return (
     <div ref={raiz} className={RAIZ}>
       {!finalizada && idsTodas.length > 0 && (
         <OmitirEvaluacionesCuantitativasAsesorBarra
+          nombresPorId={nombresPorId}
           evaluacionAsesorId={evaluacionAsesorId}
           idsTodas={idsTodas}
           seleccionadas={seleccionadas}

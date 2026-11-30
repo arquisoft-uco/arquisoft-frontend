@@ -100,6 +100,21 @@ describe('useBorradorEvaluacionesCuantitativasJurado', () => {
     ]);
   });
 
+  it('cuenta solo los valores válidos y expone hayBorrador con lo escrito', () => {
+    // Arrange
+    const { result } = montar();
+
+    // Act
+    act(() => {
+      result.current.cambiar(ITEM_1, 'puntaje', '3');
+      result.current.cambiar(ITEM_2, 'puntaje', '99');
+    });
+
+    // Assert
+    expect(result.current.cantidad).toBe(1);
+    expect(result.current.hayBorrador).toBe(true);
+  });
+
   it('valida por fila antes de enviar: no envía y devuelve el primer ítem con error', () => {
     // Arrange
     const { result } = montar();

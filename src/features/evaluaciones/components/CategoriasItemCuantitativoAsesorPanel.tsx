@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { SearchX, Tags } from 'lucide-react';
 import Button from '../../../shared/components/ui/Button';
 import EmptyState from '../../../shared/components/ui/EmptyState';
@@ -9,11 +9,9 @@ import { getApiErrorMessage } from '../../../shared/utils/api-error';
 import { useConsultarCategoriasItemCuantitativoAsesor } from '../hooks/useConsultarCategoriasItemCuantitativoAsesor';
 import CategoriasItemCuantitativoAsesorTable from './CategoriasItemCuantitativoAsesorTable';
 
-const RAIZ = 'flex flex-col gap-3';
-const TITULO = 'text-base font-semibold text-on-surface';
+const RAIZ = 'flex flex-col gap-4';
 
 export default function CategoriasItemCuantitativoAsesorPanel() {
-  const idTitulo = useId();
   const [nombre, setNombre] = useState('');
   const { data, isLoading, isError, error, refetch } =
     useConsultarCategoriasItemCuantitativoAsesor(nombre);
@@ -25,11 +23,8 @@ export default function CategoriasItemCuantitativoAsesorPanel() {
   }
 
   return (
-    <section aria-labelledby={idTitulo} className={RAIZ}>
-      <div className="flex flex-col gap-1">
-        <h2 id={idTitulo} className={TITULO}>
-          Categorías
-        </h2>
+    <div className={RAIZ}>
+      <div className="section-header">
         <p className="text-sm text-on-surface-secondary">
           Categorías con las que se agrupan los ítems cuantitativos.
         </p>
@@ -74,6 +69,6 @@ export default function CategoriasItemCuantitativoAsesorPanel() {
       )}
 
       {data && data.length > 0 && <CategoriasItemCuantitativoAsesorTable categorias={data} />}
-    </section>
+    </div>
   );
 }

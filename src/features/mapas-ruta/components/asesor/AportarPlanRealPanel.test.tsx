@@ -158,13 +158,13 @@ describe('AportarPlanRealPanel', () => {
     expect(onCerrar).toHaveBeenCalledTimes(1);
   });
 
-  it('"Cerrar" sin cambios cierra sin llamar a la mutación', async () => {
+  it('"Cancelar" sin cambios cierra sin llamar a la mutación', async () => {
     // Arrange
     const user = userEvent.setup();
     const onCerrar = renderPanel();
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(mutate).not.toHaveBeenCalled();

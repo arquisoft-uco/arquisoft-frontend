@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ErrorSummary, { resumirErrores } from '../../../shared/components/ui/ErrorSummary';
+import DatosSoloLectura from '../../../shared/components/ui/DatosSoloLectura';
 import Field from '../../../shared/components/ui/Field';
 import FormActions from '../../../shared/components/ui/FormActions';
 import FormSection from '../../../shared/components/ui/FormSection';
@@ -116,11 +117,9 @@ export default function ModificarItemCualitativoAsesorPanel({ item, onCerrar }: 
         className="flex flex-col gap-6"
       >
         <FormSection titulo="Datos del ítem">
-          <Field etiqueta="Nombre">
-            {(campo) => (
-              <input {...campo} type="text" readOnly value={item.nombre} className="field-input" />
-            )}
-          </Field>
+          <DatosSoloLectura datos={[{ etiqueta: 'Nombre', valor: item.nombre }]} />
+        </FormSection>
+        <FormSection titulo="Datos que puedes cambiar">
           <Field
             etiqueta={ETIQUETAS_CAMPO.descripcion}
             error={errors.descripcion?.message}

@@ -27,6 +27,7 @@ export default function EvaluacionesCuantitativasRealizadasJuradoPanel({
   const filaAnterior = useRef<string | null>(null);
   const edicionPuntaje = useEdicionPuntajeEnLineaJurado(evaluacionJuradoId);
   const idsTodas = (consulta.data ?? []).map((fila) => fila.id);
+  const nombresPorId = new Map((consulta.data ?? []).map((fila) => [fila.id, fila.item.nombre]));
   const seleccionadas = marcados.filter((id) => idsTodas.includes(id));
   const filaEnEdicion = edicionPuntaje.edicion?.filaId ?? null;
 
@@ -47,6 +48,7 @@ export default function EvaluacionesCuantitativasRealizadasJuradoPanel({
     <div ref={raiz} className={RAIZ}>
       {!finalizada && idsTodas.length > 0 && (
         <OmitirEvaluacionesCuantitativasJuradoBarra
+          nombresPorId={nombresPorId}
           evaluacionJuradoId={evaluacionJuradoId}
           idsTodas={idsTodas}
           seleccionadas={seleccionadas}

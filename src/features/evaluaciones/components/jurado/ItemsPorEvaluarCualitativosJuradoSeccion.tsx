@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef } from 'react';
-import Button from '../../../../shared/components/ui/Button';
 import ErrorState from '../../../../shared/components/ui/ErrorState';
 import { getApiErrorMessage } from '../../../../shared/utils/api-error';
 import { useBorradorEvaluacionesCualitativasJurado } from '../../hooks/useBorradorEvaluacionesCualitativasJurado';
 import { useCriteriosItemCualitativoJurado } from '../../hooks/useCriteriosItemCualitativoJurado';
 import type { useItemsCualitativosPendientesJurado } from '../../hooks/useItemsCualitativosPendientesJurado';
+import AccionesRegistroValoraciones from '../AccionesRegistroValoraciones';
 import EstadoItemsCualitativosTable from '../EstadoItemsCualitativosTable';
 
 const RAIZ = 'flex flex-col gap-4';
@@ -59,25 +59,22 @@ export default function ItemsPorEvaluarCualitativosJuradoSeccion({
           Ítems del catálogo
         </h2>
         {puedeRegistrar && (
-          <div className="header-action actions-row">
-            {cantidad > 0 && (
-              <Button variante="secundario" disabled={enviando} onClick={descartar}>
-                Descartar selección
-              </Button>
-            )}
-            <Button
-              cargando={enviando}
-              disabled={cantidad === 0}
-              aria-describedby={cantidad === 0 ? idRazon : undefined}
-              onClick={registrar}
-            >
-              {enviando ? 'Registrando…' : `Registrar valoraciones (${cantidad})`}
-            </Button>
-          </div>
+          <AccionesRegistroValoraciones
+            cantidad={cantidad}
+            hayBorrador={cantidad > 0}
+            enviando={enviando}
+            idRazon={idRazon}
+            onDescartar={descartar}
+            onRegistrar={registrar}
+          />
         )}
       </div>
-      {puedeRegistrar && cantidad === 0 && (
-        <p id={idRazon} className={RAZON}>
+      {puedeRegistrar && (
+        <p
+          id={idRazon}
+          aria-hidden={cantidad > 0 ? true : undefined}
+          className={cantidad > 0 ? `${RAZON} invisible` : RAZON}
+        >
           Elige un criterio en al menos un ítem pendiente.
         </p>
       )}

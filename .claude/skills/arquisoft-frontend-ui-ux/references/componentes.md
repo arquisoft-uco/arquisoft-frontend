@@ -363,7 +363,7 @@ Avatar.base | inline-flex size-9 shrink-0 items-center justify-center rounded-fu
 
 ```clases
 Tabs.raiz | flex flex-col gap-4
-Tabs.lista | flex gap-1 overflow-x-auto border-b border-border
+Tabs.lista | scroll-sin-barra flex gap-1 overflow-x-auto border-b border-border
 Tabs.pestana | inline-flex h-11 shrink-0 items-center gap-2 border-b-2 px-3.5 text-sm font-medium whitespace-nowrap transition-colors
 Tabs.activa | border-primary text-primary
 Tabs.inactiva | border-transparent text-on-surface-secondary hover:text-on-surface
@@ -376,6 +376,7 @@ Segmented.inactiva | text-muted-foreground
 Segmented.activa | bg-surface text-on-surface shadow-card
 ```
 
+- **Sin barra visible:** la lista de pestañas lleva la clase global `.scroll-sin-barra`: sigue desplazando con rueda, toque y teclado, pero no dibuja barra.
 - **Pruebas:** `Tabs` en modo `tablist` (flechas mueven el foco y la selección; solo la activa es tabulable) y el
   `icono` decorativo (no cambia el nombre accesible y queda fuera del árbol de accesibilidad).
 
@@ -563,7 +564,7 @@ FilterBar.busqueda | relative min-w-0 flex-[1_1_17.5rem]
 FilterBar.busquedaIcono | pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-on-surface-secondary
 FilterBar.busquedaInput | field-input field-input--icono field-input--accion
 FilterBar.limpiarBusqueda | absolute right-0 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-on-surface-secondary hover:bg-muted sm:right-1 sm:size-9
-FilterBar.chips | flex gap-2 overflow-x-auto -mx-4 px-4 py-1 -my-1 sm:mx-0 sm:my-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0
+FilterBar.chips | scroll-sin-barra flex gap-2 overflow-x-auto -mx-4 px-4 py-1 -my-1 sm:mx-0 sm:my-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0
 FilterBar.chip | inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 sm:h-9
 FilterBar.chipInactivo | border-border-strong bg-surface text-on-surface enabled:hover:bg-muted
 FilterBar.chipActivo | border-primary bg-primary-muted text-primary-muted-foreground hover:bg-primary-muted
@@ -619,8 +620,7 @@ FilterBar.panelCierre | grow sm:grow-0
   acción que da de baja o elimina (`peligro`) va al final, en naranja (sin rojo), y un `role="separator"` la separa de las demás (no se dibuja si
   es la primera). Se dibuja en un portal (`createPortal`) hacia el modal abierto más cercano al disparador (`[aria-modal="true"]`) o, si no hay, a
   `document.body`: dentro de un `SidePanel` o diálogo el menú debe estar en su contexto de apilamiento, en su trampa de foco y en su
-  árbol accesible. La posición se calcula para que el `overflow-x-auto` de la tabla no lo recorte; las coordenadas calculadas son el único `style={{}}` admitido. El borde derecho del
-  menú (`w-56`, 224 px) se alinea con el del disparador, 4 px debajo y con 8 px de margen al borde del viewport; si no cabe debajo,
+  árbol accesible. La posición se calcula para que el `overflow-x-auto` de la tabla no lo recorte; las coordenadas calculadas son el único `style={{}}` admitido. El menú toma el ancho de su contenido (mínimo `w-56`, 224 px, y nunca más que el viewport menos 1 rem) y se posiciona con el ancho medido; su borde derecho se alinea con el del disparador, 4 px debajo y con 8 px de margen al borde del viewport; si no cabe debajo,
   se abre encima.
 - **A11y y teclado:** disparador con `aria-haspopup="menu"`, `aria-expanded` y, mientras está abierto, `aria-controls` hacia el menú;
   `role="menu"` y un `role="menuitem"` por acción. Al abrir, el foco va al primer ítem habilitado; ↓ y ↑ mueven el foco entre los
@@ -630,8 +630,8 @@ FilterBar.panelCierre | grow sm:grow-0
   **después** llama a `onSeleccionar`; un clic en el disparador con el menú abierto lo cierra y devuelve el foco.
 
 ```clases
-RowMenu.menu | fixed z-40 w-56 rounded-xl border border-border bg-surface p-1.5 shadow-dropdown
-RowMenu.item | flex h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm disabled:cursor-not-allowed disabled:opacity-50 sm:h-10
+RowMenu.menu | fixed z-40 w-max min-w-56 max-w-[calc(100vw-1rem)] rounded-xl border border-border bg-surface p-1.5 shadow-dropdown
+RowMenu.item | flex h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50 sm:h-10
 RowMenu.itemNormal | text-on-surface enabled:hover:bg-muted
 RowMenu.itemPeligro | text-danger-muted-foreground enabled:hover:bg-danger-muted
 RowMenu.separador | my-1.5 h-px bg-border
@@ -646,12 +646,14 @@ RowMenu.separador | my-1.5 h-px bg-border
 
 - **Reemplaza:** `UsuariosTable`, `UsuariosRolTable`, `FichasPerfilTable`, las tablas de `ConsultarFichasAsesor`,
   `ConsultarFichasRepresentante` y la lista de estados del asesor (eliminada en HT-UX-06-AJ1).
-- **API:** `columnas: ColumnaTabla<T>[]` (`{ id; encabezado; celda: (fila) => ReactNode; ordenable?; clave? }`), `filas`,
+- **API:** `columnas: ColumnaTabla<T>[]` (`{ id; encabezado; celda: (fila) => ReactNode; ordenable?; clave?; compacta? }`), `filas`,
   `idDeFila: (fila) => string`, `etiqueta` (obligatoria; va al `aria-label` de la tabla y de la lista de tarjetas), `orden?: { clave;
   direccion: 'ASC' | 'DESC' }`, `onOrdenar?: (clave, direccion) => void`, `acciones?: (fila) => ReactNode` (una función que devuelve
   el `RowMenu` de la fila; la tabla y la tarjeta usan **la misma**, así que ofrecen las mismas acciones), `tarjeta: (fila) =>
   ReactNode` (obligatoria: la vista móvil), `cargando?` y `vacio?: ReactNode`. Reexporta `ColumnaTabla`, `DireccionOrden` y
   `OrdenTabla`, que declara `DataTableCabecera.tsx`.
+- **`compacta`:** la columna toma el ancho de su contenido (`w-px whitespace-nowrap` en el `th` y los `td`) y el resto reparte el espacio. Sirve para encabezados que no deben partirse («Valor máximo», «Nota final») y columnas de casillas. La tarjeta del celular no cambia.
+- **`ancho` y `anchoAcciones`:** una clase de ancho (`w-28`, `w-[30%]`) para el `th` de una columna y para el de acciones; si hay `anchoAcciones` la tabla pasa a `table-fixed`, así los anchos no cambian cuando una celda se vuelve un control (edición en línea). La columna sin ancho toma el resto. Con `ancho` se ignora `compacta`.
 - **Orden:** el `<th>` de una columna `ordenable` lleva `aria-sort` (`ascending` o `descending` en la ordenada y `none` en las demás
   ordenables; nada en las que no lo son) y un `<button>` con el encabezado y un icono de 14 px (`ArrowUp` o `ArrowDown` en la
   ordenada, `ArrowUpDown` atenuado en las demás). `onOrdenar(clave, direccion)` recibe `clave = columna.clave ?? columna.id` y
@@ -718,6 +720,12 @@ DataTable.subtexto | block truncate text-[13px] text-on-surface-secondary
   lista de tarjetas están **las dos** en el DOM y el contenido se duplica, así que acota cada consulta con
   `within(screen.getByRole('table', { name }))` o `within(screen.getByRole('list', { name }))`.
 
+### DatosSoloLectura
+
+- **Para qué:** mostrar dentro de un formulario los datos que no se editan (nombre, categoría, valor máximo), como texto y no como un `input` de solo lectura. Va en su propia `FormSection`, antes de la que agrupa los campos que sí se cambian.
+- **API:** `datos: { etiqueta: string; valor: ReactNode }[]`. Renderiza un `<dl>` con un `dt` (`text-sm text-on-surface-secondary`) y un `dd` (`break-words text-base font-medium text-on-surface`) por dato.
+- **Pruebas:** cada dato aparece con su etiqueta y su valor.
+
 ### PaginadorListado (ampliado)
 
 - **No se crea `Pagination`:** se amplió `src/shared/components/PaginadorListado.tsx` con el mismo nombre y las props de hoy (`page`,
@@ -770,7 +778,7 @@ Paginador.numeroPuntos | text-on-surface-secondary
   «Registrando…»: lo pone quien la usa), `enviando?`, `sucio?`, `sinCambios?`, `nota?`, `formId?` y `onCancelar`. Barra pegada
   al pie del panel o de la página: a la izquierda el estado y, a la derecha (dentro de la clase global `.actions-row`), el
   botón secundario y la acción con **su verbo**. El estado es `nota` si llega; si no, «Cambios sin guardar», con punto, cuando
-  `sucio`, y «Sin cambios» en caso contrario. El secundario dice «Cancelar» con `sucio` y «Cerrar» sin él, y se deshabilita
+  `sucio`, y «Sin cambios» en caso contrario. El secundario dice siempre «Cancelar», con y sin cambios, y se deshabilita
   mientras `enviando`.
 - **La validez no deshabilita el botón principal:** es `type="submit"` con `form={formId}` (el pie vive fuera del `<form>`,
   en el `pie` de `SidePanel`) y `cargando={enviando}`, y solo se deshabilita mientras envía o con `sinCambios` (al editar,

@@ -6,6 +6,7 @@ import {
   ROLES_POR_RUTA,
   agruparNavItems,
   estaDisponible,
+  moduloDeLaRuta,
   navItemsDelRol,
   type NavItem,
 } from './nav-items';
@@ -140,5 +141,12 @@ describe('nav-items', () => {
     expect(estaDisponible(delEstudiante!)).toBe(true);
     expect(delJurado).toBeDefined();
     expect(estaDisponible(delJurado!)).toBe(true);
+  });
+
+  it('moduloDeLaRuta devuelve el módulo por prefijo de segmento', () => {
+    expect(moduloDeLaRuta('/evaluaciones/x/y')?.path).toBe('/evaluaciones');
+    expect(moduloDeLaRuta('/evaluaciones')?.path).toBe('/evaluaciones');
+    expect(moduloDeLaRuta('/evaluacionesX')).toBeUndefined();
+    expect(moduloDeLaRuta('/dashboard')?.path).toBe('/dashboard');
   });
 });

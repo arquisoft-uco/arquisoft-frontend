@@ -39,7 +39,7 @@ function mockMutacion(mutate = vi.fn()) {
   return mutate;
 }
 
-function montar(seleccionadas: string[]) {
+function montar(seleccionadas: string[], nombresPorId?: ReadonlyMap<string, string>) {
   const onSeleccionarTodas = vi.fn();
   const onLimpiarSeleccion = vi.fn();
   render(
@@ -49,6 +49,7 @@ function montar(seleccionadas: string[]) {
       seleccionadas={seleccionadas}
       onSeleccionarTodas={onSeleccionarTodas}
       onLimpiarSeleccion={onLimpiarSeleccion}
+      nombresPorId={nombresPorId}
     />,
   );
   return { onSeleccionarTodas, onLimpiarSeleccion };
@@ -169,5 +170,20 @@ describe('OmitirEvaluacionesCuantitativasAsesorBarra', () => {
     expect(toast.error).toHaveBeenCalledWith('No se pudo omitir', expect.any(String));
     expect(onLimpiarSeleccion).not.toHaveBeenCalled();
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
+
+  it('con una sola selección el diálogo nombra el ítem', async () => {
+    // Arrange
+    const nombres = new Map([
+      ['i-1', 'Claridad'],
+      ['i-2', 'Rigor'],
+    ]);
+    montar(['i-1'], nombres);
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: 'Omitir (1)' }));
+
+    // Assert
+    expect(screen.getByText('¿Omitir la evaluación de «Claridad»?')).toBeInTheDocument();
   });
 });

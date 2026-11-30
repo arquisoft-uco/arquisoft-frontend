@@ -163,14 +163,14 @@ describe('EstudiantesProyectoGradoPanel', () => {
     expect(screen.getAllByText('Dado de baja')).toHaveLength(1);
   });
 
-  it('«Cerrar» cierra el panel', async () => {
+  it('«Cancelar» cierra el panel', async () => {
     // Arrange
     const user = userEvent.setup();
     consultar.mockResolvedValue([activo]);
     const onCerrar = renderizar();
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Cerrar' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Assert
     expect(onCerrar).toHaveBeenCalled();
@@ -299,7 +299,9 @@ describe('EstudiantesProyectoGradoPanel', () => {
 
     // Act
     await user.click(screen.getByRole('button', { name: 'Destituir' }));
-    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
+    await user.click(
+      within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Cancelar' }),
+    );
 
     // Assert
     expect(confirmar).toHaveBeenCalledTimes(1);
